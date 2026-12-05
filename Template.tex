@@ -1,0 +1,582 @@
+\documentclass[xcolor={table}, aspectratio=169]{beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\defbeamertemplate{footline}{my frame number}
+{
+    \hfill
+    \usebeamercolor[fg]{page number in head/foot}
+    \usebeamerfont{page number in head/foot}
+    \raisebox{0.25cm}[0pt][0pt]{
+        \insertframenumber\kern1em}
+}
+\mode<presentation>
+{
+    \usetheme{default}
+    \usecolortheme{seagull}
+    \usepackage{csquotes}
+    % \usefonttheme{default}
+\usefonttheme[onlymath]{serif}
+    \setbeamertemplate{caption}[numbered]
+    \setbeamertemplate{footline}[my frame number]
+    \setbeamertemplate{navigation symbols}{}
+    \addtobeamertemplate{frametitle}{\vskip+0.5ex}{}
+}
+% \AtBeginSection[] {
+%     \begin{frame}<beamer>
+%     \frametitle{Outline}
+%     \tableofcontents[currentsection]
+%     \end{frame}
+% }
+% \AtBeginSubsection[] {
+%     \begin{frame}<beamer>
+%     \frametitle{Outline}
+%     \tableofcontents[currentsection, currentsubsection]
+%     \end{frame}
+% }
+
+\usepackage[english]{babel}
+\usepackage[export]{adjustbox}
+\usepackage[permil]{overpic}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{setspace}
+\usepackage{ulem}
+\usepackage{amssymb}
+\usepackage{subcaption}
+\usepackage{psfrag}
+%\usepackage{natbib}
+\usepackage[autocite=superscript,backend=bibtex, style=authoryear]{biblatex}
+\addbibresource{refs.bib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{color}
+% \usepackage{cleveref}
+\usepackage[font=scriptsize]{caption}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+
+\sisetup{output-exponent-marker=\ensuremath{\mathrm{e}}}
+
+
+
+%\usepackage{fontspec}
+
+\graphicspath{{stevens/}{figures/}}
+
+\makeatletter
+\def\beamer@framenotesbegin{% at beginning of slide
+     \usebeamercolor[fg]{normal text}
+      \gdef\beamer@noteitems{}%
+      \gdef\beamer@notes{}%
+}
+\makeatother
+
+\usebackgroundtemplate
+{
+    \begin{tabular}{@{}c@{}}
+        \includegraphics[width=\paperwidth]{presentation_top.png} \\
+        \rule{0pt}{0.74\paperheight} \\
+        \includegraphics[width=\paperwidth]{presentation_bottom.png}
+    \end{tabular}
+}
+
+\vspace{1cm}
+
+\title[Lit Review]
+      {Price impact and the square-root law\\
+      \large{\textit{}}}
+
+\author[Author] % (optional, use only with lots of authors)
+{Andre Sealy}
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Stevens Institute] % (optional, but mostly needed)
+{
+  MGT 719: Research Design\\
+  Stevens Institute of Technology\\
+%System description details at \cite{w2020shift}}
+}
+\date{\\
+{\footnotesize \today}}
+
+\subject{Talk at Venue}
+
+
+%\author[Ionut Florescu]{\texorpdfstring{\footnotesize Ionu\c{t} Florescu \\
+%       \vspace*{0.5\baselineskip}
+%     {\footnotesize Committee: \\
+%      Dr. George Calhoun, Dr. Dragoș Bozdog, \\
+%      Dr. Emmanuel Hatzakis, Dr. Rupak Chatterjee}}{Ionu\c{t} Florescu}}
+% \institute{\footnotesize Financial Engineering}
+% \date{{\footnotesize September 12, 2020}}
+
+\begin{document}
+
+{
+\setbeamertemplate{footline}{}
+\usebackgroundtemplate
+{
+	\begin{tabular}{@{}c@{}}
+		\begin{overpic}[width=\paperwidth]{title_top.png}
+			\put(25,-35){\includegraphics[height=0.15\paperheight]{title_logo.png}}
+		\end{overpic} \\
+		\rule{0pt}{0.74\paperheight}                     \\
+		\includegraphics[width=\paperwidth]{title_bottom.png}
+	\end{tabular}
+}
+
+\begin{frame}
+
+	\titlepage
+
+\end{frame}
+}
+
+\begin{frame}{Intro to Metaorders}
+
+  Market orders are decisions to immediate buy/sell stock.
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=0.8\linewidth]{pics/market_order.png}
+  \end{figure}
+
+  Empirical law: order signs are very persistent (\textcolor{red}{long memory})
+
+\end{frame}
+
+\begin{frame}{Intro to Metaorders}
+
+
+  Suppose a trader wishes to buy 10,000 units, but only 10 units on the best ask are available.
+
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=0.8\linewidth]{pics/market_depth.png}
+  \end{figure}
+
+  Since there is a lack of liquidity, in practice, traders split large \textbf{metaroders} into small child orders.
+
+\end{frame}
+
+\begin{frame}{Intro to Metaorders}
+
+  Suppose you are an institutional investor splitting a buy metaorder $Q=10,000$ units. As a result, the price goes up due to your order splitting.
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=0.8\linewidth]{pics/price_impact.png}
+  \end{figure}
+
+  The price impact model is denoted by $\Delta m=\lambda Q$, where $\lambda$ is known as Kyle's lambda. \textcolor{red}{However, this linear response is correct for only a small $Q$ regime.}
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+
+\begin{frame}{Intro to Metaorders}
+
+  We find that for a large $Q$, the linear law is incorrect. Instead, nonlinear price impact $\Delta m$ is observed by 
+
+  \[
+    \Delta m(Q)\propto Q^\delta
+  \]
+
+  When $\delta\simeq\frac{1}{2}$, this is known as the \textbf{Square-root law} for market impact.
+
+   \vspace{0.3cm}
+
+  \textbf{Research Question:} Is the square-root law $\left(\delta\simeq\frac{1}{2}\right)$ universal?
+
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}[t]{Intro to Metaorders}
+
+\vspace{0.5cm}
+
+\begin{columns}[T, onlytextwidth]
+
+% ==========================================
+% LEFT COLUMN
+% ==========================================
+\begin{column}{0.58\textwidth}
+
+\large
+\vspace{0.3cm}
+
+\begin{enumerate}
+
+    % ======================================
+    % REQUIREMENT 1: OVERLAYS 1, 2, 3
+    % ======================================
+    \item We find that for a large $Q$, the linear law is incorrect. Instead, nonlinear full market price impact $\Delta m$ is observed by 
+
+    \[
+      \Delta m(Q)\propto Q^\delta
+    \]
+
+    % ======================================
+    % REQUIREMENT 2: OVERLAYS 2, 3
+    % ======================================
+    \uncover<2->{
+        \item When $\delta\simeq\frac{1}{2}$, this is known as the \textbf{Square-root law} for market impact.
+    }
+
+    % ======================================
+    % REQUIREMENT 3: OVERLAY 3
+    % ======================================
+    \vspace{-0.5cm}
+
+
+\end{enumerate}
+  \vspace{0.7cm}
+    \uncover<3->{
+    \textbf{Research Question:} Is the square-root law $\left(\delta\simeq\frac{1}{2}\right)$ universal?
+    }
+
+
+\end{column}
+
+% ==========================================
+% RIGHT COLUMN
+% ==========================================
+\begin{column}{0.40\textwidth}
+
+\centering
+
+% Move diagram down independently of text
+
+\begin{figure}
+   \centering
+  \includegraphics[width=\linewidth]{pics/toth_et_al.png}
+  \caption*{Toth et al. (2011) \textit{Physical Review X} 2011 (CFM data)}
+\end{figure}
+
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Research Question}
+
+  If the square-root law is non-universal, then the market impact exponent depends on other underlying factors, denoted by $\alpha:$
+  \[
+  \delta=\alpha-1
+  \]
+
+  Farmer, Gerig, Lillo, & Waelbroeck (FGLW, 2013) assume that the distribution of metaorder lengths follow a power law:
+  \[
+  P(L)\propto L^{-\left(\alpha+1\right)}
+  \]
+
+  Gabix, Gopikrishnan, Plerou, & Stanley (GGPS, 2006) suggest the same, but with a different economic mechanism:
+  \[
+  P(Q)\propto Q^{-\beta-1}
+  \]
+
+\end{frame}
+
+\begin{frame}{Research Question}
+
+  \textbf{Objective:} Identify research that can empirically test the univerality of the square-root law of price impact.
+
+
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+%%% -------------------------------------------------------
+
+\begin{frame}
+
+  \centering
+  Research Designs \& Methods
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Research Design \& Methods}
+
+  Two studies attempt to test the universality of the square-root law of price impact using Toyko Stock Exchange data: Sato (2025) and Maitrier (2025).
+
+  \vspace{0.3cm}
+
+  Maitrier et al. (2025) investigates the microscopic mechanisms underlying square-root scaling, while Sato and Kanazawa (2025) investigates the statistical universality of the square-root law.
+
+\end{frame}
+
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Research Design and Methods}
+
+\begin{table}
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{5pt}
+
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{\raggedright\arraybackslash}p{0.20\textwidth}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        @{}
+    }
+
+        \toprule
+
+        \textbf{Data characteristics} &
+        \textbf{Sato and Kanazawa (2025)} &
+        \textbf{Maitrier et al. (2025)} \\
+
+        \midrule
+
+        Data source &
+        Tokyo Stock Exchange (JPX) &
+        Tokyo Stock Exchange (JPX) \\
+
+        Sample period &
+        2012--2019 &
+        2012--2018 \\
+
+        Asset selection &
+        All sufficiently liquid listed securities,
+        including ETFs and REITs &
+        100 most liquid securities, including 10 ETFs \\
+
+        Stock-level sample &
+        2,299 stock-period observations &
+        100 securities \\
+
+        Trader identification &
+        Reconstructed trading desk IDs &
+        Reconstructed trading desk IDs \\
+
+        Metaorder construction &
+        Daily aggregation &
+        Trading-session aggregation \\
+
+        Primary unit of analysis &
+        Stocks, traders and metaorders &
+        Metaorders, child orders and liquidity providers \\
+
+        Primary objective &
+        Statistical validation of universality &
+        Identification of the mechanical origin
+        of universality \\
+
+        \bottomrule
+
+    \end{tabularx}
+
+    \caption{Comparison of the data and research objectives
+    of the two studies.}
+
+\end{table}
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Research Design \& Methods}
+
+  \textbf{Method 1:} Nonlinear relative least squares on binned averages.
+
+  \vspace{0.3cm}
+
+  The authors group metaorders into a logged spaced volume bins, and calculate the average impact within each bin by estimating the following
+  \[
+  \left(\hat{c},\hat{\delta}\right)=\underset{c,\delta}{\arg\min}\sum_{i=1}^K\left(\frac{\bar{\mathcal{I}_i}-c\mathcal{Q}_i^{\delta}}{c\mathcal{Q}_i^{\delta}}\right)^2
+  \]
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Research Design \& Methods}
+
+  \textbf{Method 2:} Nonlinear least squares on raw observations
+
+  \vspace{0.3cm}
+
+  The authors also estimate the model without binning the observations:
+
+  \[
+  \mathcal{I}_j=c\mathcal{Q}_j^\delta+\varepsilon_j,
+  \]
+  with the corresponding objective function,
+  \[
+  \left(\hat{c},\hat{\delta}\right)=\underset{c,\delta}{\arg\min}\sum_{j=1}^n\left(\mathcal{I}_j-c\mathcal{Q}_j^\delta\right)^2
+  \]
+
+
+\end{frame}
+
+
+\begin{frame}{Research Design & Methods}
+
+  Then for each stock $s$, the authors estimate $\mathcal{I}_s(\mathcal{Q})=c_s\mathcal{Q}^\delta$ under the following hypothesis test,
+  \[
+  \begin{aligned}
+    H_0:&\delta_s=\frac{1}{2}\\
+    H_A:&\delta_s=f(\theta_s).
+  \end{aligned}
+  \]
+
+
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Intro to Metaorders}
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=\linewidth]{pics/stock_level_impact.png}
+    \caption{Stock-level impact}
+  \end{figure}
+
+  The dimensionless market impact profiles obey the square-root law for all stocks (roughly 2,300)
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+
+\begin{frame}{Research Design \& Methods}
+
+  \textbf{Method 1:} Decomposition of metaorder impact
+
+  \vspace{0.3cm}
+
+  Maitrier et al. (2025) estimate the partial market impact associated with individual child orders during execution, defined as
+
+  \[
+  \mathcal{J}(q,i):=\mathbb{E}\left[\epsilon\Delta p_i\mid q,i\right],
+  \]
+  where $q$ is the child-order volume and $\Delta p_i$ is the cumulative log-midprice change through child order $i$. The authors obtain the empirical specification
+  \[
+  \mathcal{J}(q,i)\propto\sigma_D\sqrt{\frac{q}{V_D}}\left(\sqrt{i+i_0}-\sqrt{i_0}\right).
+  \]
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}[t]{Research Design \& Methods}
+
+\vspace{0.5cm}
+
+\begin{columns}[T, onlytextwidth]
+
+% ==========================================
+% LEFT COLUMN
+% ==========================================
+\begin{column}{0.6\textwidth}
+
+\textbf{Method 1:} Decomposition of metaorder impact
+
+\vspace{0.3cm}
+
+\begin{enumerate}
+
+    % ======================================
+    % REQUIREMENT 1: OVERLAYS 1, 2, 3
+    % ======================================
+  \item The child-order volume impact follows $\sqrt{q}$
+
+  \vspace{0.3cm}
+
+    % ======================================
+    % REQUIREMENT 2: OVERLAYS 2, 3
+    % ======================================
+    \uncover<2->{
+        \item The cumulative price impact approximately follows $\sqrt{i}$ for sufficiently large $i$
+    }
+
+    % ======================================
+    % REQUIREMENT 3: OVERLAY 3
+    % ======================================
+  \vspace{0.3cm}
+    \uncover<3->{
+      \item A more general power-law specification was used, denoted by
+      \[
+      \mathcal{J}(q,i)\propto\sigma_D\sqrt{\frac{q}{V_D}}\left[\left(i+i_0\right)^{1-\gamma}-i_0^{1-\gamma}\right]
+      \]
+       with an estimated gamma decay is \hat{\gamma}=0.48\approx\frac{1}{2}
+    }
+
+\end{enumerate}
+\end{column}
+
+% ==========================================
+% RIGHT COLUMN
+% ==========================================
+\begin{column}{0.4\textwidth}
+
+\centering
+
+% Move diagram down independently of text
+
+\begin{figure}
+   \centering
+  \includegraphics[width=\linewidth]{pics/cumulative_price_impact.png}
+  \caption*{Average cumulative price impact during the execution of a metaorder.}
+\end{figure}
+
+
+\end{column}
+
+\end{columns}
+\end{frame}
+
+
+%%% -------------------------------------------------------
+
+\begin{frame}
+
+  \textbf{Method 2:} Synthetic metaorders through randomization
+
+  \vspace{0.2cm}
+
+  The authors conduct a numerical experiment by randomly permuting trader identifiers while preserving historical market-order flow
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=0.8\linewidth]{pics/synthetic_orders.png}
+  \end{figure}
+
+  The authors argue since the relationship remains unchanged after randomization, this provides evidence that the square-root scaling does not require the original association between traders and their orders.
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+
+\end{document}

@@ -1,0 +1,27 @@
+# LaTeX auxiliary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.lol
+*.DS_Store
+
+# latexmk
+*.fdb_latexmk
+
+# SyncTeX
+*.synctex
+*.synctex.gz
+
+# Generated build directories
+/build/
+/Papers/
+/out/
+_minted*/
+
+

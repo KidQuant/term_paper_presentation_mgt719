@@ -170,7 +170,7 @@
     \includegraphics[width=0.8\linewidth]{pics/market_depth.png}
   \end{figure}
 
-  Since there is a lack of liquidity, in practice, traders split large \textbf{metaroders} into small child orders.
+  Since there is a lack of liquidity, in practice, traders split large order into smaller child orders, known as  \textbf{metaroders}.
 
 \end{frame}
 
@@ -184,26 +184,6 @@
   \end{figure}
 
   The price impact model is denoted by $\Delta m=\lambda Q$, where $\lambda$ is known as Kyle's lambda. \textcolor{red}{However, this linear response is correct only for a small $Q$ regime.}
-
-\end{frame}
-
-%%% -------------------------------------------------------
-
-
-\begin{frame}{Intro to Metaorders}
-
-  We find that for a large $Q$, the linear law is incorrect. Instead, nonlinear price impact $\Delta m$ is observed by 
-
-  \[
-    \Delta m(Q)\propto Q^\delta
-  \]
-
-  When $\delta\simeq\frac{1}{2}$, this is known as the \textbf{Square-root law} for market impact.
-
-   \vspace{0.3cm}
-
-  \textbf{Research Question:} Is the square-root law $\left(\delta\simeq\frac{1}{2}\right)$ universal?
-
 
 \end{frame}
 
@@ -611,12 +591,12 @@
 
 \begin{frame}{Critical Evaluation}
 
-  Suppose the execution duration scales with the metaorder volume, such that $T=k\mathcal{Q}^\eta$, then we have the following
+  Suppose the execution duration scales with the metaorder volume, such that $T=\kappa\mathcal{Q}^\eta$, then we have the following
 
   \[
   \begin{aligned}
-    \mathcal{Q}&=c\mathcal{Q}^\delta\left(k\mathcal{Q}^\eta\right)^\gamma\\
-               &=ck^\gamma\mathcal{Q}^{\delta+\eta\gamma}.
+    \mathcal{Q}&=c\mathcal{Q}^\delta\left(\kappa\mathcal{Q}^\eta\right)^\gamma\\
+               &=c\kappa^\gamma\mathcal{Q}^{\delta+\eta\gamma}.
   \end{aligned}
   \]
   Therefore, the observed univariate scaling exponent is
@@ -807,6 +787,116 @@
 
 \end{table}
 
+\end{frame}
+
+\begin{frame}
+
+  \centering
+  Improvements \& Future Research
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Improvements \& Future Research}
+
+  Synthetic orders from Maitrier et al. (2025) could be estimated using a joint nonlinear regression.:
+
+  \[
+  \mathcal{I}_j=c\exp\left(\kappa D_j\right)\mathcal{Q}_j^{\delta+\theta D_j}+u_j
+  \]
+  where
+  \[
+    D_j=
+    \begin{cases}
+      0, &\text{ Real metaorder,}\\ 
+      1, &\text{ Synthetic metaorder},
+    \end{cases}
+  \]
+  where $\delta$ is the metaorder impact, $\kappa$ is the difference in log impact, and $\theta$ is the difference in market impact. 
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Improvements \& Future Research}
+
+
+  \textbf{Test 1}: Equality of market impact exponents
+  \[
+  \begin{aligned}
+    & H_0:\theta=0\\
+    & H_A:\theta\neq0
+  \end{aligned}
+  \]
+  \textbf{Test 2}: Equality of market impact functions
+  \[
+  \begin{aligned}
+    & H_0:\kappa=\theta=0\\
+    & H_A:\kappa\neq0\quad\text{or}\quad\theta\neq 0.
+  \end{aligned}
+  \]
+  \textbf{Test 3:} Square-root scaling in both samples
+  \[
+  \begin{aligned}
+    & H_0:\delta=\frac{1}{2}\\
+    & H_A:\delta\neq\frac{1}{2}\quad\text{or}\quad\theta\neq 0
+  \end{aligned}
+  \]
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Improvements \& Future Research}
+
+
+  Sato (2025) estimates market impact as a function of normalized metaorder volume:
+
+  \[
+    \mathcal{I}_j=c\mathcal{Q}_j^\delta+\varepsilon.
+  \]
+  We can extend the author's original regression by including execution duration:
+  \[
+    \mathcal{I}_{s,j}=c_s\mathcal{Q}_{s,j}^{\delta_s+\theta_s\log\left(T_{s,j}/T_0\right)}\left(\frac{T_{s,j}}{T_0}\right)^{\gamma_s}+\varepsilon_{s,j}
+  \]
+  where $\delta_s$ is the market impact exponent, $\gamma_s$ is the duration effect, $\gamma_s$ is the effect of execution duration, and $T_{s,j}$ is the execution duration of metaorder $j$.
+
+  \vspace{0.3cm}
+
+  The conditional marekt impact is therefore 
+  \[
+    \delta_s(T)=\delta_s+\theta_s\log(T/T_0).
+  \]
+
+\end{frame}
+
+
+%%% -------------------------------------------------------
+
+
+\begin{frame}{Improvements \& Future Research}
+
+  \textbf{Test 1}: Does execution duration affect the impact function?
+  \[
+  \begin{aligned}
+    & H_0:\gamma_s=\theta_s=0\\
+    & H_A:\theta_s\neq0\quad\text{or}\quad\theta_s\neq0
+  \end{aligned}
+  \]
+  \textbf{Test 2}: Is the exponent invariant to execution duration?
+  \[
+  \begin{aligned}
+    & H_0:\theta_s=0\\
+    & H_A:\theta_s\neq 0
+  \end{aligned}
+  \]
+  \textbf{Test 3:} Does conditional square-root scaling hold?
+  \[
+  \begin{aligned}
+    & H_0:\delta=\frac{1}{2},\quad\theta_s=0\\
+    & H_A:\delta_s\neq\frac{1}{2}\quad\text{or}\quad\theta_s\neq 0
+  \end{aligned}
+  \]
 \end{frame}
 
 \end{document}

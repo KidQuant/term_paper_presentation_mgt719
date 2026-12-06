@@ -572,11 +572,239 @@
     \includegraphics[width=0.8\linewidth]{pics/synthetic_orders.png}
   \end{figure}
 
+  \vspace{-0.3cm}
+
   The authors argue since the relationship remains unchanged after randomization, this provides evidence that the square-root scaling does not require the original association between traders and their orders.
 
 \end{frame}
 
 %%% -------------------------------------------------------
 
+\begin{frame}
+
+  \centering
+  Critical Evaluation
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Critical Evaluation}
+
+  \textbf{Omitted Market Microstructure Variable (Sato, 2025)}
+
+  \vspace{0.3cm}
+
+  Recall, nonlinear least squares on raw observations assumes metaorder volume is the only explanatory variable, such that
+  \[
+  \mathcal{I}_j=c\mathcal{Q}_j^\delta+\varepsilon
+  \]
+  However, suppose we introduce new exploratory variables,
+  \[
+    \mathcal{I}_j=c\mathcal{Q}_j^\delta T_j^\gamma+\varepsilon_j,
+  \]
+  where $\mathcal{Q}_j$ is the normalized metaorder volume and $T_j$ is the execution duration.
+
+\end{frame}
+
+\begin{frame}{Critical Evaluation}
+
+  Suppose the execution duration scales with the metaorder volume, such that $T=k\mathcal{Q}^\eta$, then we have the following
+
+  \[
+  \begin{aligned}
+    \mathcal{Q}&=c\mathcal{Q}^\delta\left(k\mathcal{Q}^\eta\right)^\gamma\\
+               &=ck^\gamma\mathcal{Q}^{\delta+\eta\gamma}.
+  \end{aligned}
+  \]
+  Therefore, the observed univariate scaling exponent is
+  \[
+  \delta_{\text{observed}}=\delta+\eta\gamma.
+  \]
+
+
+\end{frame}
+
+\begin{frame}[c]{Critical Evaluation}
+
+\centering
+
+\textbf{Execution Duration Mechanism}
+
+  \vspace{0.5cm}
+
+\resizebox{0.80\textwidth}{!}{%
+\begin{tikzpicture}[
+    block/.style={
+        rectangle,
+        rounded corners=5pt,
+        draw=blue!35!gray,
+        fill=gray!5,
+        line width=0.8pt,
+        minimum width=4.2cm,
+        minimum height=1.6cm,
+        align=center,
+        inner sep=5pt
+    },
+    mediator/.style={
+        block,
+        draw=orange!85!black,
+        fill=orange!8
+    },
+    direct/.style={
+        -{Latex[length=3mm]},
+        draw=blue!35!gray,
+        line width=1.2pt
+    },
+    indirect/.style={
+        -{Latex[length=3mm]},
+        draw=orange!85!black,
+        line width=1.2pt
+    }
+]
+
+% ==========================================
+% NODES
+% ==========================================
+
+\node[block] (volume) at (-3.5,0) {
+    \textbf{\large Metaorder volume}
+    \\[0.2cm]
+    $\mathcal{Q}$
+};
+
+\node[block] (impact) at (3.5,0) {
+    \textbf{\large Market impact}
+    \\[0.2cm]
+    $\mathcal{I}$
+};
+
+\node[mediator] (duration) at (0,3.5) {
+    \textbf{\large Execution duration}
+    \\[0.2cm]
+    $T$
+};
+
+% ==========================================
+% INDIRECT EFFECT: Q -> T -> I
+% ==========================================
+
+\draw[indirect]
+    (volume.north)
+    -- node[midway, above left,
+            text=orange!85!black, font=\large]
+       {$\eta$}
+    (duration.south west);
+
+\draw[indirect]
+    (duration.south east)
+    -- node[midway, above right,
+            text=orange!85!black, font=\large]
+       {$\gamma$}
+    (impact.north);
+
+% ==========================================
+% DIRECT EFFECT: Q -> I
+% ==========================================
+
+\draw[direct]
+    (volume.east)
+    -- node[midway, above=0.15cm, font=\normalsize]
+       {Direct effect}
+    (impact.west);
+
+\end{tikzpicture}%
+}
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Critical Evaluation}
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=0.8\linewidth]{pics/metaorder_execution.png}
+  \caption{Mean exponent by execution duration - Sato, 2025}
+  \end{figure}
+  
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Critical Evaluation}
+
+  \textbf{Causal Identification and Sample Comparability}
+
+  \vspace{0.3cm}
+
+  Randomizing trader identifiers does not eliminate information already embedded in historical prices and order flow.
+
+  \vspace{0.3cm}
+
+  Synthetic metaorders are generally smaller than real metaorders, and comparison lacks formal statistical equivalence when testing
+
+  \[
+  \mathcal{I}_{R}(\mathcal{Q})\approx\mathcal{I}_{S}(\mathcal{Q})
+  \]
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Critical Evaluation}
+
+\begin{table}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\tabcolsep}{8pt}
+
+    \begin{tabularx}{0.95\textwidth}{
+        @{}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{0.40\textwidth}
+        @{}
+    }
+
+        \toprule
+
+        \textbf{Variable} &
+        \textbf{After randomization} \\
+
+        \midrule
+
+        Trader identifiers &
+        \textcolor{darkgreen}{\textbf{Randomized}} \\
+
+        Metaorder composition &
+        \textcolor{darkgreen}{\textbf{Reconstructed}} \\
+
+        Historical prices &
+        Unchanged \\
+
+        Market-order signs &
+        Unchanged \\
+
+        Individual order volumes &
+        Unchanged \\
+
+        Order submission times &
+        Unchanged \\
+
+        Information embedded in order flow &
+        Not necessarily removed \\
+
+        \bottomrule
+
+    \end{tabularx}
+
+    \caption{Effects of trader identifier randomization
+    on market data characteristics.}
+
+\end{table}
+
+\end{frame}
 
 \end{document}

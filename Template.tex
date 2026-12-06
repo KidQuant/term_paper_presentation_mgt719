@@ -47,6 +47,8 @@
 \usepackage{setspace}
 \usepackage{ulem}
 \usepackage{amssymb}
+\usepackage{xcolor}
+\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
 \usepackage{subcaption}
 \usepackage{psfrag}
 %\usepackage{natbib}
@@ -146,7 +148,7 @@
 
 \begin{frame}{Intro to Metaorders}
 
-  Market orders are decisions to immediate buy/sell stock.
+  Market orders are decisions to immediately buy/sell stock.
 
   \begin{figure}
      \centering
@@ -181,7 +183,7 @@
     \includegraphics[width=0.8\linewidth]{pics/price_impact.png}
   \end{figure}
 
-  The price impact model is denoted by $\Delta m=\lambda Q$, where $\lambda$ is known as Kyle's lambda. \textcolor{red}{However, this linear response is correct for only a small $Q$ regime.}
+  The price impact model is denoted by $\Delta m=\lambda Q$, where $\lambda$ is known as Kyle's lambda. \textcolor{red}{However, this linear response is correct only for a small $Q$ regime.}
 
 \end{frame}
 
@@ -285,12 +287,12 @@
   \delta=\alpha-1
   \]
 
-  Farmer, Gerig, Lillo, & Waelbroeck (FGLW, 2013) assume that the distribution of metaorder lengths follow a power law:
+  Farmer, Gerig, Lillo, \& Waelbroeck (FGLW, 2013) assume that the distribution of metaorder lengths follow a power law:
   \[
   P(L)\propto L^{-\left(\alpha+1\right)}
   \]
 
-  Gabix, Gopikrishnan, Plerou, & Stanley (GGPS, 2006) suggest the same, but with a different economic mechanism:
+  Gabix, Gopikrishnan, Plerou, \& Stanley (GGPS, 2006) suggest the same, but with a different economic mechanism:
   \[
   P(Q)\propto Q^{-\beta-1}
   \]
@@ -299,7 +301,7 @@
 
 \begin{frame}{Research Question}
 
-  \textbf{Objective:} Identify research that can empirically test the univerality of the square-root law of price impact.
+  \textbf{Objective:} Identify research that can empirically test the universality of the square-root law of price impact.
 
 
 
@@ -320,18 +322,18 @@
 
 \begin{frame}{Research Design \& Methods}
 
-  Two studies attempt to test the universality of the square-root law of price impact using Toyko Stock Exchange data: Sato (2025) and Maitrier (2025).
+  Two studies attempt to test the universality of the square-root law of price impact using Tokyo Stock Exchange data: Sato (2025) and Maitrier (2025).
 
   \vspace{0.3cm}
 
-  Maitrier et al. (2025) investigates the microscopic mechanisms underlying square-root scaling, while Sato and Kanazawa (2025) investigates the statistical universality of the square-root law.
+  Maitrier et al. (2025) investigate the microscopic mechanisms underlying square-root scaling, while Sato and Kanazawa (2025) investigate the statistical universality of the square-root law.
 
 \end{frame}
 
 
 %%% -------------------------------------------------------
 
-\begin{frame}{Research Design and Methods}
+\begin{frame}{Research Design \& Methods}
 
 \begin{table}
     \centering
@@ -437,7 +439,7 @@
 \end{frame}
 
 
-\begin{frame}{Research Design & Methods}
+\begin{frame}{Research Design \& Methods}
 
   Then for each stock $s$, the authors estimate $\mathcal{I}_s(\mathcal{Q})=c_s\mathcal{Q}^\delta$ under the following hypothesis test,
   \[
@@ -524,12 +526,12 @@
     % REQUIREMENT 3: OVERLAY 3
     % ======================================
   \vspace{0.3cm}
-    \uncover<3->{
+    \uncover<3->{%
       \item A more general power-law specification was used, denoted by
       \[
       \mathcal{J}(q,i)\propto\sigma_D\sqrt{\frac{q}{V_D}}\left[\left(i+i_0\right)^{1-\gamma}-i_0^{1-\gamma}\right]
       \]
-       with an estimated gamma decay is \hat{\gamma}=0.48\approx\frac{1}{2}
+       with an estimated gamma decay is $\hat{\gamma}=0.48\approx\frac{1}{2}$
     }
 
 \end{enumerate}
